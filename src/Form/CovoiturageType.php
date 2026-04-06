@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Covoiturage;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -14,7 +15,10 @@ class CovoiturageType extends AbstractType
         $builder
             ->add('depart')
             ->add('destination')
-            ->add('date_depart')
+            ->add('date_depart', DateTimeType::class, [
+                'widget' => 'single_text',
+                'attr' => ['class' => 'datetime-picker'],
+            ])
             ->add('places_disponibles')
             ->add('prix')
         ;
@@ -24,6 +28,9 @@ class CovoiturageType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Covoiturage::class,
+            'attr' => [
+                'novalidate' => 'novalidate',
+            ]
         ]);
     }
 }

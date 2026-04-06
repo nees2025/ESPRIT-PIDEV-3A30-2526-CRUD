@@ -1,11 +1,22 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Covoiturage{% endblock %}
+{% block title %}Descoveria - Nouveau Covoiturage{% endblock %}
 
 {% block body %}
-    <h1>Create new Covoiturage</h1>
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="fas fa-plus-circle me-2 text-primary"></i>Publier un nouveau trajet</h1>
+</div>
 
-    {{ include('covoiturage/_form.html.twig') }}
-
-    <a href="{{ path('app_covoiturage_index') }}">back to list</a>
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        <div class="card shadow border-0">
+            <div class="card-header bg-primary text-white py-3">
+                <h6 class="m-0 fw-bold"><i class="fas fa-info-circle me-2"></i>Informations du trajet</h6>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                {{ include('covoiturage/_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

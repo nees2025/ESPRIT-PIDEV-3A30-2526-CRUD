@@ -1,43 +1,80 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Covoiturage index{% endblock %}
+{% block title %}Descoveria - Gestion des Covoiturages{% endblock %}
 
 {% block body %}
-    <h1>Covoiturage index</h1>
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="fas fa-route me-2 text-primary"></i>Gestion des Covoiturages</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{{ path('app_covoiturage_new') }}" class="btn btn-sm btn-primary">
+            <i class="fas fa-plus me-1"></i> Nouveau Trajet
+        </a>
+    </div>
+</div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Depart</th>
-                <th>Destination</th>
-                <th>Date_depart</th>
-                <th>Places_disponibles</th>
-                <th>Prix</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for covoiturage in covoiturages %}
-            <tr>
-                <td>{{ covoiturage.id }}</td>
-                <td>{{ covoiturage.depart }}</td>
-                <td>{{ covoiturage.destination }}</td>
-                <td>{{ covoiturage.dateDepart ? covoiturage.dateDepart|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ covoiturage.placesDisponibles }}</td>
-                <td>{{ covoiturage.prix }}</td>
-                <td>
-                    <a href="{{ path('app_covoiturage_show', {'id': covoiturage.id}) }}">show</a>
-                    <a href="{{ path('app_covoiturage_edit', {'id': covoiturage.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="7">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_covoiturage_new') }}">Create new</a>
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3">
+        <h6 class="m-0 font-weight-bold text-dark">Liste des trajets disponibles</h6>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th><i class="fas fa-map-marker-alt text-danger me-1"></i> Départ</th>
+                        <th><i class="fas fa-flag-checkered text-success me-1"></i> Destination</th>
+                        <th><i class="far fa-calendar-alt text-primary me-1"></i> Date & Heure</th>
+                        <th class="text-center">Places</th>
+                        <th>Prix</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for covoiturage in covoiturages %}
+                    <tr>
+                        <td class="ps-4 text-muted small">#{{ covoiturage.id }}</td>
+                        <td><span class="fw-bold">{{ covoiturage.depart }}</span></td>
+                        <td><span class="fw-bold">{{ covoiturage.destination }}</span></td>
+                        <td>
+                            <div class="small text-muted">
+                                {{ covoiturage.dateDepart ? covoiturage.dateDepart|date('d/m/Y') : '-' }}
+                            </div>
+                            <div class="fw-bold">
+                                {{ covoiturage.dateDepart ? covoiturage.dateDepart|date('H:i') : '-' }}
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge rounded-pill {% if covoiturage.placesDisponibles > 0 %}bg-info text-dark{% else %}bg-secondary{% endif %}">
+                                {{ covoiturage.placesDisponibles }} places
+                            </span>
+                        </td>
+                        <td>
+                            <span class="text-success fw-bold">{{ covoiturage.prix|number_format(2, ',', ' ') }} DT</span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group shadow-sm">
+                                <a href="{{ path('app_covoiturage_show', {'id': covoiturage.id}) }}" class="btn btn-sm btn-outline-secondary" title="Détails">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{{ path('app_covoiturage_edit', {'id': covoiturage.id}) }}" class="btn btn-sm btn-outline-primary" title="Modifier">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="fas fa-car-side fa-3x mb-3 opacity-25"></i>
+                            <p>Aucun trajet de covoiturage trouvé pour le moment.</p>
+                            <a href="{{ path('app_covoiturage_new') }}" class="btn btn-sm btn-primary">Publier le premier !</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}

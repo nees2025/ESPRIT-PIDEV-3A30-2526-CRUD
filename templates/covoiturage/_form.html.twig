@@ -1,4 +1,144 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
-{{ form_end(form) }}
+<div class="row g-3">
+    {{ form_start(form, {'attr': {'class': 'row g-3'}}) }}
+    
+    <div class="col-md-6">
+        <label class="form-label fw-bold"><i class="fas fa-map-marker-alt text-danger me-1"></i> Ville de départ</label>
+        {{ form_widget(form.depart, {'attr': {'class': 'form-control shadow-sm' ~ (form.depart.vars.valid ? '' : ' is-invalid'), 'placeholder': 'Ex: Tunis'}}) }}
+        <div class="invalid-feedback">
+            {{ form_errors(form.depart) }}
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label fw-bold"><i class="fas fa-flag-checkered text-success me-1"></i> Destination</label>
+        {{ form_widget(form.destination, {'attr': {'class': 'form-control shadow-sm' ~ (form.destination.vars.valid ? '' : ' is-invalid'), 'placeholder': 'Ex: Sousse'}}) }}
+        <div class="invalid-feedback">
+            {{ form_errors(form.destination) }}
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-bold"><i class="far fa-calendar-alt text-primary me-1"></i> Date et Heure de départ</label>
+        {{ form_widget(form.date_depart, {'attr': {'class': 'form-control shadow-sm datetime-picker' ~ (form.date_depart.vars.valid ? '' : ' is-invalid'), 'placeholder': 'Sélectionner date...'}}) }}
+        <div class="invalid-feedback">
+            {{ form_errors(form.date_depart) }}
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-bold"><i class="fas fa-users text-info me-1"></i> Places disponibles</label>
+        {{ form_widget(form.places_disponibles, {'attr': {'class': 'form-control shadow-sm' ~ (form.places_disponibles.vars.valid ? '' : ' is-invalid'), 'min': 1, 'max': 8}}) }}
+        <div class="invalid-feedback">
+            {{ form_errors(form.places_disponibles) }}
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-bold"><i class="fas fa-coins text-warning me-1"></i> Prix par personne (DT)</label>
+        {{ form_widget(form.prix, {'attr': {'class': 'form-control shadow-sm' ~ (form.prix.vars.valid ? '' : ' is-invalid'), 'step': '0.5'}}) }}
+        <div class="invalid-feedback">
+            {{ form_errors(form.prix) }}
+        </div>
+    </div>
+
+    <div class="col-12 mt-4 pt-3 border-top d-flex justify-content-between">
+        <a href="{{ path('app_covoiturage_index') }}" class="btn btn-outline-secondary px-4 shadow-sm">
+            <i class="fas fa-arrow-left me-1"></i> Annuler
+        </a>
+        <button class="btn btn-primary px-5 shadow">
+            <i class="fas fa-save me-1"></i> {{ button_label|default('Enregistrer le trajet') }}
+        </button>
+    </div>
+
+    {{ form_end(form) }}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize Catchy DatePicker
+    flatpickr(".datetime-picker", {
+        enableTime: true,
+        dateFormat: "Y-m-d H:i",
+        minDate: "today",
+        locale: "fr",
+        time_24hr: true,
+        disableMobile: "true"
+    });
+
+    const form = document.querySelector('form[name="covoiturage"]');
+    if (!form) return;
+
+    form.addEventListener('submit', function(e) {
+        let errors = [];
+        const depart = form.querySelector('[name*="[depart]"]');
+        const destination = form.querySelector('[name*="[destination]"]');
+        const dateDepart = form.querySelector('[name*="[date_depart]"]');
+        const places = form.querySelector('[name*="[places_disponibles]"]');
+        const prix = form.querySelector('[name*="[prix]"]');
+
+        // Regex: Only letters, spaces, hyphens
+        const cityRegex = /^[a-zA-Z\s\-]+$/;
+
+        // 1. Validate Departure
+        if (!depart.value || !cityRegex.test(depart.value)) {
+            errors.push("📍 Ville de départ invalide (lettres uniquement)");
+            depart.classList.add('is-invalid');
+        } else {
+            depart.classList.remove('is-invalid');
+        }
+
+        // 2. Validate Destination
+        if (!destination.value || !cityRegex.test(destination.value)) {
+            errors.push("🏁 Destination invalide (lettres uniquement)");
+            destination.classList.add('is-invalid');
+        } else {
+            destination.classList.remove('is-invalid');
+        }
+
+        // 3. Validate Date (must be in the future)
+        const selectedDate = new Date(dateDepart.value);
+        if (isNaN(selectedDate.getTime()) || selectedDate <= new Date()) {
+            errors.push("📅 La date doit être dans le futur");
+            dateDepart.classList.add('is-invalid');
+        } else {
+            dateDepart.classList.remove('is-invalid');
+        }
+
+        // 4. Validate Places (1-8)
+        if (!places.value || places.value < 1 || places.value > 8) {
+            errors.push("👥 Places : Choisissez entre 1 et 8");
+            places.classList.add('is-invalid');
+        } else {
+            places.classList.remove('is-invalid');
+        }
+
+        // 5. Validate Price (Positive)
+        if (!prix.value || prix.value <= 0) {
+            errors.push("💰 Le prix doit être positif");
+            prix.classList.add('is-invalid');
+        } else {
+            prix.classList.remove('is-invalid');
+        }
+
+        if (errors.length > 0) {
+            e.preventDefault();
+            
+            // "Throw" the SMS-like dynamic message
+            Swal.fire({
+                icon: 'error',
+                title: 'Oups ! Validation échouée',
+                html: '<div class="text-start">' + errors.map(err => `<p class="mb-1">❌ ${err}</p>`).join('') + '</div>',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 5000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
+                }
+            });
+        }
+    });
+});
+</script>

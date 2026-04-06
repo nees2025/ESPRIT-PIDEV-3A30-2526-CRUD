@@ -1,13 +1,25 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Covoiturage{% endblock %}
+{% block title %}Modifier Covoiturage - Descoveria{% endblock %}
 
 {% block body %}
-    <h1>Edit Covoiturage</h1>
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="fas fa-edit me-2 text-warning"></i>Modifier le trajet #{{ covoiturage.id }}</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        {{ include('covoiturage/_delete_form.html.twig') }}
+    </div>
+</div>
 
-    {{ include('covoiturage/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_covoiturage_index') }}">back to list</a>
-
-    {{ include('covoiturage/_delete_form.html.twig') }}
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        <div class="card shadow border-0">
+            <div class="card-header bg-warning py-3">
+                <h6 class="m-0 fw-bold text-dark"><i class="fas fa-edit me-2"></i>Édition des détails</h6>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                {{ include('covoiturage/_form.html.twig', {'button_label': 'Mettre à jour le trajet'}) }}
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
