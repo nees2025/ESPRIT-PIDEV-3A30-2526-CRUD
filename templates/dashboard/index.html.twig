@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Descoveria - Dashboard{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Tableau de bord - Descoveria</h1>
+</div>
+
+<div class="row">
+    <!-- Stat Cards -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary h-100 py-2 border-primary border-start border-4">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Covoiturages</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">Gestion des trajets</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-route fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ path('app_covoiturage_index') }}" class="btn btn-primary btn-sm">Gérer</a>
+                    <a href="{{ path('app_covoiturage_new') }}" class="btn btn-outline-primary btn-sm">Nouveau</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success h-100 py-2 border-success border-start border-4">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Auteurs</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">Gestion des auteurs</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ path('app_author_index') }}" class="btn btn-success btn-sm text-white">Gérer</a>
+                    <a href="{{ path('app_author_new') }}" class="btn btn-outline-success btn-sm">Nouveau</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info h-100 py-2 border-info border-start border-4">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Commandes</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">Suivi des commandes</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{{ path('app_commande_index') }}" class="btn btn-info btn-sm text-white">Gérer</a>
+                    <a href="{{ path('app_commande_new') }}" class="btn btn-outline-info btn-sm">Nouvelle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Activités Récentes</h6>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info py-2">
+                    <i class="fas fa-info-circle me-2"></i> Bienvenue sur l'interface de gestion Descoveria.
+                </div>
+                <p>Utilisez le menu latéral pour naviguer entre les différentes sections de votre application de covoiturage.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Actions Rapides</h6>
+            </div>
+            <div class="card-body d-grid gap-2">
+                <a href="{{ path('app_covoiturage_new') }}" class="btn btn-primary text-start">
+                    <i class="fas fa-plus me-2"></i> Publier un trajet
+                </a>
+                <a href="{{ path('app_author_new') }}" class="btn btn-outline-dark text-start">
+                    <i class="fas fa-user-plus me-2"></i> Ajouter un utilisateur
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Author;
+use App\Repository\AuthorRepository;
+use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class AuthorController extends AbstractController
+{
+    #[Route('/hi/{name}')]
+    public function showAuthor($name){
+        $p1 ="name";
+    
+        return $this->render('Author/showAuthor.html.twig',["name" =>$name ]);
+
+
+
+   }
+
+
+
+
+   #[Route('/list')]
+   public function listAuthors(){
+
+    $authors= array(
+
+        array('id'=>1 , 'picture'=>'images/emanual.jpg' , 'username'=>'victor Hugo' , 'email'=>'victor@email.com', 'nb_books'=>200),
+
+
+          array('id'=>2 , 'picture'=>'images/emanual.jpg' , 'username'=>'william Hugo' , 'email'=>'wiliiam@email.com', 'nb_books'=>200)
+    );
+
+
+    return $this->render('author/list.html.twig' , ['list' =>$authors]);
+   }
+
+
+
+   #[Route('/affiche' , name:"display")]
+   public function affiche(AuthorRepository $repo ){
+
+
+     $authors = $repo->findAll();
+
+
+     return $this->render('author/affiche.html.twig', ['listaa'=>$authors]);
+   }
+   
+
+
+
+   #[Route('/add')]
+   public function addAuthor(ManagerRegistry $manager){
+
+
+
+    $em = $manager->getManager();
+    $newAuthor = new Author();
+
+
+    $newAuthor->setUsername('Emanuel');
+    $newAuthor->setEmail('Emanuel@email.com');
+
+
+    $em->persist($newAuthor);
+
+    $em->flush();
+
+
+
+
+    return $this->redirectToRoute('display');
+   }
+
+
+
+   #[Route('/details/{id}' , name:"details")]
+   public function details( $id ,AuthorRepository $repo){
+
+
+
+    $author = $repo->find($id);
+
+    return $this->render('author/details.html.twig' ,['author'=>$author]);
+   }
+
+}

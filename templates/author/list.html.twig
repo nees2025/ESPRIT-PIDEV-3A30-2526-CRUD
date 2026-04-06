@@ -1,0 +1,25 @@
+<table align="center" border="1">
+
+    <caption>List authors</caption>
+
+    <tr>
+        <td>id</td>
+        <td>picture</td>
+        <td>username</td>
+        <td>email</td>
+        <td>number of books</td>
+    </tr>
+
+    {% for a in list %}
+
+
+    <tr>
+        <td>{{a.id}}</td>
+        <td>  <img src="{{asset(a.picture)}}"  width="50"></td>
+        <td>{{a.username}}</td>
+        <td>{{a.email}}</td>
+        <td>{{a.nb_books}}</td>
+    </tr>
+
+    {% endfor %}
+</table>

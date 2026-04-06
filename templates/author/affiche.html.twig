@@ -1,0 +1,23 @@
+<table align="center" border="1">
+
+    <caption>List authors</caption>
+
+    <tr>
+        <td>id</td>
+        <td>username</td>
+        <td>email</td>
+        <td>Actions</td>
+    </tr>
+
+    {% for a in listaa %}
+
+
+    <tr>
+        <td>{{a.id}}</td>
+        <td>{{a.username}}</td>
+        <td>{{a.email}}</td>
+        <td><a href="{{path('details' ,{id : a.id})}}"> details</a></td>
+    </tr>
+
+    {% endfor %}
+</table>
